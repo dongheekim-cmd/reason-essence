@@ -400,6 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }</div>
           <h1>${b.title}</h1>
           <div class="subtitle">${b.subtitle}</div>
+          ${b.headline ? `<p class="headline" style="font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.25rem;line-height:1.6;color:#B5462B;margin:18px 0 10px;">${b.headline}</p>` : ""}
           <p class="desc">${b.desc}</p>
           <div class="detail-actions">
             <button type="button" class="btn preview-open" id="preview-open">책 미리보기</button>
@@ -422,7 +423,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       <div class="detail-sections">
         <section class="detail-section">
-          <h2>기획 의도</h2>
+          <h2>${isPublished(b) || b.tocFinal ? "책 소개" : "기획 의도"}</h2>
           <p>${b.intent || "준비 중입니다."}</p>
         </section>
 
