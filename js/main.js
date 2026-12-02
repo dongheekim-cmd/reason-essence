@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const featuredEl = document.getElementById("featured-books");
   const featuredSection = document.getElementById("forthcoming-section");
   if (featuredEl && typeof BOOKS !== "undefined") {
-    const featuredIds = ["natural-science-understanding", "reason-regret", "platonist", "sad-philosophy"];
+    const featuredIds = ["platonist", "sad-philosophy"]; // 홈 '출간 예정' 앞자리 순서. 나머지 칸은 도서 데이터 순서로 채움
     const featured = featuredIds
       .map((id) => BOOKS.find((b) => b.id === id))
       .filter((b) => b && !isPublished(b));
