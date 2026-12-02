@@ -547,7 +547,7 @@ const BOOKS = [
     status: "출간",
     published: true,
     pubDate: "2026-12-03",
-    stores: { yes24: "https://www.yes24.com/product/goods/202952102", aladin: "", kyobo: "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013897792", ridi: "", millie: "" },
+    stores: { yes24: "https://www.yes24.com/product/goods/202952102", aladin: "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=408622077", kyobo: "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013897792", ridi: "", millie: "" },
     image: "images/books/reason-regret-20261130.webp",
     headline: "피고석에 앉아야 할 것은 권력이다.<br>판사석에 앉아야 할 것은 시민이다.",
     desc: "같은 일을 누가 했느냐에 따라 다르게 판정하는 순간, 이성은 판사의 자리에서 내려와 변호사가 되고 도덕은 그 뒤를 따라 무너진다. 입자물리학자인 저자는 과학이 스스로를 고쳐 온 힘에서 출발해 대한민국 사회와 정치의 이중 기준을 해부한다. 그리고 묻는다. 이미 도덕을 지키며 사는 시민에게 더 착해지라고 말할 것인가, 법과 절차를 제 것처럼 다루는 권력을 판사석에서 심판할 것인가.",
@@ -739,6 +739,6 @@ const BOOKS = [
    ■ 2026-10-20 출간 예정작 「자연과학의 이해」 추가(교정본 기준). 홈 '출간 예정' 첫 칸.
    ■ 2026-09-26 출간 예정작 세 종 추가: 「슬픈 철학」(교정본 기준, 본문 미리보기 포함), 「플라톤주의자」·「과학과 철학이 함께 만든 세계」(기획안 기준).
    ■ 2026-11-28 「플라톤주의자」 표지 교체(platonist-20261128.webp), 출간 예정작 「본질의 자리」(본질 3부작 3부) 추가.
-   ■ 2026-12-02 「이성 유감」 출간 처리(서점 표기 출간일 2026-12-03). 예스24·교보문고 주소 입력, 알라딘은 입점 확인 후 채울 것.
+   ■ 2026-12-02 「이성 유감」 출간 처리(서점 표기 출간일 2026-12-03). 예스24·알라딘·교보문고 세 곳 주소 입력.
      홈 '출간 예정' 첫 칸을 「플라톤주의자」로 지정(js/main.js featuredIds).
    ───────────────────────────────────────────────────────────── */
