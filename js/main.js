@@ -422,7 +422,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="detail-sections">
-        ${excerptHTML(b)}
         <section class="detail-section">
           <h2>${isPublished(b) || b.tocFinal ? "책 소개" : "기획 의도"}</h2>
           <p>${b.intent || "준비 중입니다."}</p>
