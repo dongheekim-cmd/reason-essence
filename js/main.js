@@ -422,6 +422,7 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
 
       <div class="detail-sections">
+        ${excerptHTML(b)}
         <section class="detail-section">
           <h2>${isPublished(b) || b.tocFinal ? "책 소개" : "기획 의도"}</h2>
           <p>${b.intent || "준비 중입니다."}</p>
@@ -524,6 +525,24 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* 상세 페이지 본문의 '미리 읽기' — 실제 원고 미리보기가 있는 책만.
+     첫 쪽의 앞 세 문단을 보여 주고, 버튼을 누르면 미리보기 창이 열립니다.
+     (tools/build-static.js의 excerptHTML과 같은 모양) */
+  function excerptHTML(b) {
+    const pv =
+      typeof BOOK_PREVIEWS !== "undefined" && BOOK_PREVIEWS[b.id] ? BOOK_PREVIEWS[b.id] : b.preview;
+    if (!Array.isArray(pv) || !pv.length) return "";
+    const first = pv[0];
+    const paras = (first.paragraphs || []).slice(0, 3);
+    return `
+        <section class="detail-section excerpt-section" id="excerpt">
+          <div class="excerpt-kicker">미리 읽기 · ${first.label || ""}</div>
+          <h2>${first.title || b.title}</h2>
+          <div class="excerpt-body">${paras.map((p) => `<p>${p}</p>`).join("")}</div>
+          <p class="excerpt-more"><button type="button" class="btn" data-preview-more>이어서 읽기 · ${pv.length}쪽</button></p>
+        </section>`;
+  }
+
   function buildPreviewPages(b) {
     const manuscriptPreview =
       typeof BOOK_PREVIEWS !== "undefined" && BOOK_PREVIEWS[b.id]
@@ -612,6 +631,12 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     openButton.addEventListener("click", openPreview);
+    document.querySelectorAll("[data-preview-more]").forEach((button) => {
+      button.addEventListener("click", () => {
+        pageIndex = 0;
+        openPreview();
+      });
+    });
     modal.querySelectorAll("[data-preview-close]").forEach((button) => {
       button.addEventListener("click", closePreview);
     });

@@ -1464,3 +1464,151 @@ body.preview-lock { overflow: hidden; }
 @media (max-width: 560px) {
   .press-item.has-cover { grid-template-columns: 72px 1fr; gap: 16px; }
 }
+
+/* ---------- 상세 페이지: 미리 읽기 발췌 (2026-12) ---------- */
+.detail-info .headline {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  color: #B5462B;
+  margin: 18px 0 10px;
+}
+
+.excerpt-section {
+  position: relative;
+}
+
+.excerpt-kicker {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--color-gold);
+  margin-bottom: 6px;
+}
+
+.excerpt-section h2 {
+  font-family: var(--font-serif);
+}
+
+.excerpt-body {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 2;
+  color: var(--color-ink);
+  max-height: 22em;
+  overflow: hidden;
+}
+
+.excerpt-body p {
+  color: var(--color-ink);
+  font-size: 16px;
+  margin: 0 0 1.1em;
+}
+
+.excerpt-body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5em;
+  background: linear-gradient(rgba(247, 245, 241, 0), var(--color-bg));
+}
+
+.excerpt-more {
+  margin: 18px 0 0;
+}
+
+.excerpt-more .btn {
+  cursor: pointer;
+  background: transparent;
+  border-color: var(--color-gold);
+  color: var(--color-navy);
+  font-family: inherit;
+}
+
+.excerpt-more .btn:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* ---------- 문의 페이지: 유형별 안내 (2026-12) ---------- */
+.contact-intro {
+  max-width: 720px;
+  margin: 0 auto 48px;
+  text-align: center;
+}
+
+.contact-intro .value {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--color-navy);
+}
+
+.contact-intro .value a:hover { color: var(--color-gold); }
+
+.contact-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.contact-type {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  padding: 30px 30px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-type h3 {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--color-navy);
+  margin: 0 0 4px;
+}
+
+.contact-type .for {
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+  margin-bottom: 14px;
+}
+
+.contact-type p,
+.contact-type li {
+  font-size: 14.5px;
+  color: var(--color-ink-soft);
+}
+
+.contact-type ul {
+  margin: 4px 0 18px;
+  padding-left: 1.1em;
+  line-height: 1.85;
+}
+
+.contact-type .mail-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  border-color: var(--color-gold);
+  color: var(--color-navy);
+  padding: 10px 22px;
+  font-size: 13.5px;
+}
+
+.contact-type .mail-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.contact-foot {
+  max-width: 720px;
+  margin: 44px auto 0;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .contact-types { grid-template-columns: 1fr; }
+  .contact-type { padding: 24px 22px 22px; }
+}
