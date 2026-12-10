@@ -338,7 +338,7 @@ ${bookJsonLd(b)}
         <li><a href="../index.html">홈</a></li>
         <li><a href="../books.html" class="active">도서목록</a></li>
         <li><a href="../author.html">소개</a></li>
-        <li><a href="../press.html">보도자료</a></li>
+        <li><a href="../press.html">소식</a></li>
         <li><a href="../contact.html">문의</a></li>
       </ul>
     </nav>
@@ -365,7 +365,7 @@ ${bookJsonLd(b)}
     <div class="foot-links">
       <a href="../books.html">도서목록</a>
       <a href="../author.html">소개</a>
-      <a href="../press.html">보도자료</a>
+      <a href="../press.html">소식</a>
       <a href="../contact.html">문의</a>
     </div>
     <div class="foot-copy">

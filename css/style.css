@@ -656,6 +656,7 @@ section { padding: 88px 0; }
 
 .press-item h3 { font-size: 19px; margin-bottom: 8px; }
 .press-item p { font-size: 14.5px; color: var(--color-ink-soft); margin: 0; }
+.press-item p + p { margin-top: 0.8em; }
 
 .empty-state {
   text-align: center;
@@ -1415,7 +1416,7 @@ body.preview-lock { overflow: hidden; }
   line-height: 1.6;
 }
 
-/* 보도자료 — 표지·서점 링크 */
+/* 소식 — 표지·서점 링크 */
 .press-item.has-cover {
   display: grid;
   grid-template-columns: 96px 1fr;

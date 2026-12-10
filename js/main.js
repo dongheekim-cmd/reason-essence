@@ -106,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* 보도자료 페이지 */
+  /* 소식 페이지 */
   const pressEl = document.getElementById("press-list");
   if (pressEl) renderPress(pressEl);
 
@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (book) openStoreModal(book);
   });
 
-  /* ---------- 보도자료 ---------- */
+  /* ---------- 소식 ---------- */
 
   function renderPress(container) {
     const manual = typeof PRESS_ITEMS !== "undefined" ? PRESS_ITEMS.slice() : [];
@@ -323,7 +323,7 @@ document.addEventListener("DOMContentLoaded", () => {
       container.innerHTML = `
         <div class="empty-state">
           <h3>준비 중입니다</h3>
-          <p>이성과 본질의 첫 책들이 출간되면 이 페이지에 관련 보도자료와 소식을 순서대로 업데이트할 예정입니다.</p>
+          <p>이성과 본질의 첫 책들이 출간되면 이 페이지에 관련 소식을 순서대로 업데이트할 예정입니다.</p>
         </div>`;
       return;
     }
@@ -348,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="press-body">
               <div class="date">${formatDate(item.date)}</div>
               <h3>${item.title}</h3>
-              <p>${item.body}</p>
+              ${(Array.isArray(item.body) ? item.body : [item.body]).map((p) => `<p>${p}</p>`).join("")}
               ${links}
               ${more}
             </div>
