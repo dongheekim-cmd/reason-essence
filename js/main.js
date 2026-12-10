@@ -374,7 +374,15 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="press-body">
               <div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}</div>
               <h3>${item.title}</h3>
-              ${(Array.isArray(item.body) ? item.body : [item.body]).map((p) => `<p>${p}</p>`).join("")}
+              ${(Array.isArray(item.body) ? item.body : [item.body])
+                .map((p) =>
+                  p && typeof p === "object" && p.image
+                    ? `<figure class="press-figure"><img src="${p.image}" alt="${p.alt || ""}" loading="lazy">${
+                        p.caption ? `<figcaption>${p.caption}</figcaption>` : ""
+                      }</figure>`
+                    : `<p>${p}</p>`
+                )
+                .join("")}
               ${links}
               ${more}
             </div>

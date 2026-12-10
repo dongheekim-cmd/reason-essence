@@ -657,6 +657,9 @@ section { padding: 88px 0; }
 .press-item h3 { font-size: 19px; margin-bottom: 8px; }
 .press-item p { font-size: 14.5px; color: var(--color-ink-soft); margin: 0; }
 .press-item p + p { margin-top: 0.8em; }
+.press-figure { margin: 1.4em 0; }
+.press-figure img { display: block; width: 100%; height: auto; }
+.press-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--color-ink-soft); text-align: center; }
 
 /* 새 소식 표시 */
 .news-new {
