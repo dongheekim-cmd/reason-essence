@@ -2,6 +2,9 @@
    책 내용을 고치려면 js/books-data.js 파일만 수정하면 됩니다.
    표지 이미지는 images/books/ 폴더에 넣고 books-data.js의 image 항목에 경로를 적습니다. */
 
+/* 새 소식 표시 기간: 게시일(당일 포함)부터 며칠 동안 메뉴의 '소식' 옆 점과 글의 NEW 표시를 보일지 */
+const NEWS_NEW_DAYS = 14;
+
 document.addEventListener("DOMContentLoaded", () => {
   /* 로고 / 파비콘 적용 */
   if (typeof LOGO_ICON !== "undefined") {
@@ -109,6 +112,15 @@ document.addEventListener("DOMContentLoaded", () => {
   /* 소식 페이지 */
   const pressEl = document.getElementById("press-list");
   if (pressEl) renderPress(pressEl);
+
+  /* 새 소식 표시 — 메뉴의 '소식' 옆 점, 모바일 메뉴 버튼의 점 */
+  if (collectNewsItems().some((item) => isNewItem(item.date))) {
+    document.querySelectorAll('.main-nav a[href$="press.html"]').forEach((a) => {
+      if (a.querySelector(".nav-new")) return;
+      a.insertAdjacentHTML("beforeend", '<span class="nav-new" aria-label="새 소식"></span>');
+    });
+    if (toggle) toggle.classList.add("has-new");
+  }
 
   /* 도서 상세 페이지 — books/<id>.html (구 book.html?id=... 도 지원) */
   const detailEl = document.getElementById("book-detail");
@@ -296,7 +308,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- 소식 ---------- */
 
-  function renderPress(container) {
+  function isNewItem(value) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ""));
+    if (!m) return false;
+    const posted = new Date(+m[1], +m[2] - 1, +m[3]);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const days = Math.round((today - posted) / 86400000);
+    return days >= 0 && days < NEWS_NEW_DAYS;
+  }
+
+  function collectNewsItems() {
     const manual = typeof PRESS_ITEMS !== "undefined" ? PRESS_ITEMS.slice() : [];
     const covered = new Set(manual.map((item) => item.bookId).filter(Boolean));
     const auto =
@@ -315,9 +337,13 @@ document.addEventListener("DOMContentLoaded", () => {
               };
             });
 
-    const items = manual
+    return manual
       .concat(auto)
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  }
+
+  function renderPress(container) {
+    const items = collectNewsItems();
 
     if (!items.length) {
       container.innerHTML = `
@@ -346,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="press-item${cover ? " has-cover" : ""}">
             ${cover}
             <div class="press-body">
-              <div class="date">${formatDate(item.date)}</div>
+              <div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}</div>
               <h3>${item.title}</h3>
               ${(Array.isArray(item.body) ? item.body : [item.body]).map((p) => `<p>${p}</p>`).join("")}
               ${links}
