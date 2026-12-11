@@ -443,7 +443,7 @@ const BOOKS = [
     published: false,
     pubDate: "",
     stores: { yes24: "", aladin: "", kyobo: "", ridi: "", millie: "" },
-    image: "images/books/scientist-aristotle-20261211.jpg",
+    image: "images/books/scientist-aristotle-20261211.jpg?v=952cc6c1",
     desc: "자연에 대한 답은 대부분 무너졌지만, 질문하고 관찰하고 논증하는 과학의 형식을 남긴 아리스토텔레스를 다시 읽는다.",
     intent: "아리스토텔레스를 근대과학의 장애물이나 모든 학문의 완성자로 단순화하지 않습니다. 생물학과 물리학에서 나타난 성패를 ‘관찰 가능성의 비대칭’으로 설명하고, 그의 독보성을 정답의 양이 아니라 학문을 조직한 하부구조에서 찾습니다.",
     audience: "과학의 발전 과정과 과학사·과학철학에 관심 있는 독자, 아리스토텔레스를 자연 연구자로 새롭게 만나고 싶은 독자.",
