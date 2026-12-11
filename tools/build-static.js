@@ -195,6 +195,17 @@ function cardHTML(b, prefix) {
       </article>`;
 }
 
+function dividerHTML() {
+  return `
+      <div class="book-divider" role="separator" aria-label="여기까지 출간된 책, 여기부터 출간 예정인 책">
+        <div class="book-divider-inner">
+          <span class="bd-prev"><span class="bd-arrow" aria-hidden="true">←</span>출간된 책</span>
+          <span class="bd-rule" aria-hidden="true"></span>
+          <span class="bd-next">출간 예정<span class="bd-arrow" aria-hidden="true">→</span></span>
+        </div>
+      </div>`;
+}
+
 function excerptHTML(b) {
   const pv = previewOf(b);
   if (!pv) return "";
@@ -413,7 +424,13 @@ writeIfChanged("index.html", bumpAssetVersions(home));
 // 3) 도서목록
 let list = rd("books.html");
 const ordered = sortPublishedFirst(BOOKS);
-list = fillRegion(list, "book-grid", ordered.map((b) => cardHTML(b, "")).join(""));
+{
+  // 출간 / 출간 예정 경계에 구분 카드 (main.js의 bookDividerHTML과 같은 모양)
+  const cards = ordered.map((b) => cardHTML(b, ""));
+  const cut = ordered.findIndex((b) => !isPub(b));
+  if (cut > 0) cards.splice(cut, 0, dividerHTML());
+  list = fillRegion(list, "book-grid", cards.join(""));
+}
 list = fillRegion(
   list,
   "book-index-list",

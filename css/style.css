@@ -1660,3 +1660,99 @@ body.preview-lock { overflow: hidden; }
   .contact-types { grid-template-columns: 1fr; }
   .contact-type { padding: 24px 22px 22px; }
 }
+
+/* ---------- 도서목록: 출간 / 출간 예정 구분 카드 ---------- */
+
+.book-divider {
+  display: flex;
+  background: var(--color-navy);
+  border: 1px solid var(--color-navy);
+  padding: 10px;
+  min-height: 100%;
+}
+
+.book-divider-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  border: 1px solid rgba(184, 147, 79, 0.55);
+  outline: 1px solid rgba(184, 147, 79, 0.25);
+  outline-offset: -6px;
+  padding: 32px 14px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-gold-soft);
+}
+
+.book-divider .bd-prev,
+.book-divider .bd-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.book-divider .bd-arrow {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  color: var(--color-gold);
+}
+
+.book-divider .bd-rule {
+  position: relative;
+  width: 64%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+.book-divider .bd-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--color-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+/* 한 줄에 하나씩 쌓일 때(휴대폰)는 카드 높이를 낮춰 띠처럼 */
+@media (max-width: 460px) {
+  .book-grid .book-divider-inner {
+    flex-direction: row;
+    gap: 18px;
+    padding: 18px 14px;
+    font-size: 15.5px;
+  }
+  .book-grid .book-divider .bd-rule {
+    width: 40px;
+    background: var(--color-gold);
+  }
+  .book-grid .book-divider .bd-rule::after { width: 5px; height: 5px; }
+}
+
+/* 목록형 보기: 행 사이의 띠 */
+.book-divider.is-row {
+  margin: 0 0 44px;
+}
+.book-divider.is-row + .book-row { padding-top: 0; }
+.book-divider.is-row .book-divider-inner {
+  flex-direction: row;
+  gap: 28px;
+  padding: 18px 20px;
+}
+.book-divider.is-row .bd-rule {
+  width: 72px;
+  background: var(--color-gold);
+}
+@media (max-width: 460px) {
+  .book-divider.is-row .book-divider-inner { gap: 16px; font-size: 15px; }
+  .book-divider.is-row .bd-rule { width: 32px; }
+}

@@ -129,13 +129,52 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function renderGrid(list) {
-    if (viewMode === "list") {
-      gridEl.className = "book-list";
-      gridEl.innerHTML = list.map(bookRowHTML).join("");
-    } else {
-      gridEl.className = "book-grid";
-      gridEl.innerHTML = list.map(bookCardHTML).join("");
-    }
+    const isList = viewMode === "list";
+    gridEl.className = isList ? "book-list" : "book-grid";
+    gridEl.innerHTML = withBookDivider(list, isList ? bookRowHTML : bookCardHTML, isList);
+    orientBookDividers();
+  }
+
+  /* 출간된 책과 출간 예정 책 사이에 구분 카드를 넣습니다(목록은 출간 → 예정 순으로 정렬돼 있음).
+     한쪽만 있으면(예: '출간 도서' 필터) 넣지 않습니다. */
+  function withBookDivider(list, itemHTML, isList) {
+    const cut = list.findIndex((b) => !isPublished(b));
+    const items = list.map(itemHTML);
+    if (cut > 0) items.splice(cut, 0, bookDividerHTML(isList));
+    return items.join("");
+  }
+
+  function bookDividerHTML(isList) {
+    const prev = isList ? "↑" : "←";
+    const next = isList ? "↓" : "→";
+    return `
+      <div class="book-divider${isList ? " is-row" : ""}" role="separator" aria-label="여기까지 출간된 책, 여기부터 출간 예정인 책">
+        <div class="book-divider-inner">
+          <span class="bd-prev"><span class="bd-arrow" aria-hidden="true">${prev}</span>출간된 책</span>
+          <span class="bd-rule" aria-hidden="true"></span>
+          <span class="bd-next">출간 예정<span class="bd-arrow" aria-hidden="true">${next}</span></span>
+        </div>
+      </div>`;
+  }
+
+  /* 진열형에서 구분 카드의 화살표 방향: 이웃 카드가 같은 줄에 있으면 ←/→,
+     다른 줄(위·아래)에 있으면 ↑/↓. 휴대폰처럼 한 줄에 하나씩 쌓이면 자연히 ↑/↓가 됩니다. */
+  function orientBookDividers() {
+    document.querySelectorAll(".book-grid .book-divider").forEach((d) => {
+      const top = d.getBoundingClientRect().top;
+      const sameRow = (el) => el && Math.abs(el.getBoundingClientRect().top - top) < 2;
+      const arrows = d.querySelectorAll(".bd-arrow");
+      if (arrows[0]) arrows[0].textContent = sameRow(d.previousElementSibling) ? "←" : "↑";
+      if (arrows[1]) arrows[1].textContent = sameRow(d.nextElementSibling) ? "→" : "↓";
+    });
+  }
+
+  if (gridEl) {
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(orientBookDividers, 120);
+    });
   }
 
   function coverSrc(b) {
