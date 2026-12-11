@@ -755,7 +755,7 @@ const BOOKS = [
     published: false,
     pubDate: "",
     stores: { yes24: "", aladin: "", kyobo: "", ridi: "", millie: "" },
-    image: "images/books/essence-backroad-20261211.jpg?v=ab6481bf",
+    image: "images/books/essence-backroad-20261211.jpg?v=bea2eace",
     noPreview: true,
     desc: "자연의 본질은 발견되지만, 인간의 본질은 누군가가 앉힌다. 이 책은 본질이 사유에서 제도로 내려오는 그 뒷길을 따라간다.",
     intent: [
