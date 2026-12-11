@@ -475,9 +475,13 @@ document.addEventListener("DOMContentLoaded", () => {
           <div class="subtitle">${b.subtitle}</div>
           ${b.headline ? `<p class="headline" style="font-family:'Noto Serif KR',serif;font-weight:700;font-size:1.25rem;line-height:1.6;color:#B5462B;margin:18px 0 10px;">${b.headline}</p>` : ""}
           <p class="desc">${b.desc}</p>
-          <div class="detail-actions">
+          ${
+            b.noPreview
+              ? ""
+              : `<div class="detail-actions">
             <button type="button" class="btn preview-open" id="preview-open">책 미리보기</button>
-          </div>
+          </div>`
+          }
           ${
             storeList(b).length
               ? `<div class="detail-stores">
@@ -497,14 +501,14 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="detail-sections">
         <section class="detail-section">
           <h2>${isPublished(b) || b.tocFinal ? "책 소개" : "기획 의도"}</h2>
-          <p>${b.intent || "준비 중입니다."}</p>
+          ${parasHTML(b.intent)}
         </section>
 
         <section class="detail-section">
           <h2>예상 독자</h2>
-          <p>${b.audience || "준비 중입니다."}</p>
+          ${parasHTML(b.audience)}
         </section>
-
+${keyPointsHTML(b)}
         <section class="detail-section">
           <h2>${isPublished(b) || b.tocFinal ? "목차" : "목차(안)"}</h2>
           ${
@@ -512,7 +516,7 @@ document.addEventListener("DOMContentLoaded", () => {
               ? `${tocHTML}${
                   isPublished(b) || b.tocFinal
                     ? ""
-                    : `<p class="toc-note">* 목차는 출간 전 최종 확정될 수 있습니다.</p>`
+                    : `<p class="toc-note">* ${b.tocNote || "목차는 출간 전 최종 확정될 수 있습니다."}</p>`
                 }`
               : `<p>목차는 출간 준비 중 순차적으로 공개됩니다.</p>`
           }
@@ -615,6 +619,23 @@ document.addEventListener("DOMContentLoaded", () => {
         </section>`;
   }
 
+  /* 문자열 하나 또는 문단 배열 → <p> 여러 개 */
+  function parasHTML(text) {
+    const list = Array.isArray(text) ? text : [text || "준비 중입니다."];
+    return list.map((p) => `<p>${p}</p>`).join("");
+  }
+
+  function keyPointsHTML(b) {
+    const pts = b.keyPoints || [];
+    if (!pts.length) return "";
+    return `
+        <section class="detail-section">
+          <h2>핵심 요점</h2>
+          <ul class="key-points">${pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+        </section>
+`;
+  }
+
   function buildPreviewPages(b) {
     const manuscriptPreview =
       typeof BOOK_PREVIEWS !== "undefined" && BOOK_PREVIEWS[b.id]
@@ -639,7 +660,7 @@ document.addEventListener("DOMContentLoaded", () => {
         title: b.subtitle || b.title,
         html: `
           <p class="preview-lead">${b.desc}</p>
-          <p>${b.intent || "이 책의 미리보기 원고는 출간 준비와 함께 순차적으로 공개됩니다."}</p>
+          ${Array.isArray(b.intent) ? parasHTML(b.intent) : `<p>${b.intent || "이 책의 미리보기 원고는 출간 준비와 함께 순차적으로 공개됩니다."}</p>`}
           <p class="preview-note">이 미리보기는 출간 전 편집 과정에 따라 달라질 수 있습니다.</p>`
       },
       {

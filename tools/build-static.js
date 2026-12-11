@@ -232,6 +232,22 @@ function tocHTML(b) {
     .join("\n          ");
 }
 
+// 문자열 하나 또는 문단 배열 → <p> 여러 개 (main.js의 parasHTML과 같음)
+function parasHTML(text) {
+  const list = Array.isArray(text) ? text : [text || "준비 중입니다."];
+  return list.map((p) => `<p>${p}</p>`).join("\n        ");
+}
+
+function keyPointsHTML(b) {
+  const pts = b.keyPoints || [];
+  if (!pts.length) return "";
+  return `
+      <section class="detail-section">
+        <h2>핵심 요점</h2>
+        <ul class="key-points">${pts.map((p) => `<li>${p}</li>`).join("")}</ul>
+      </section>`;
+}
+
 function bookDetailStatic(b) {
   const stores = storeList(b);
   const final = isPub(b) || b.tocFinal;
@@ -262,15 +278,15 @@ function bookDetailStatic(b) {
     <div class="detail-sections">${excerptHTML(b)}
       <section class="detail-section">
         <h2>${final ? "책 소개" : "기획 의도"}</h2>
-        <p>${b.intent || "준비 중입니다."}</p>
+        ${parasHTML(b.intent)}
       </section>
       <section class="detail-section">
         <h2>예상 독자</h2>
-        <p>${b.audience || "준비 중입니다."}</p>
-      </section>
+        ${parasHTML(b.audience)}
+      </section>${keyPointsHTML(b)}
       <section class="detail-section">
         <h2>${final ? "목차" : "목차(안)"}</h2>
-        ${toc ? toc + (final ? "" : `\n        <p class="toc-note">* 목차는 출간 전 최종 확정될 수 있습니다.</p>`) : "<p>목차는 출간 준비 중 순차적으로 공개됩니다.</p>"}
+        ${toc ? toc + (final ? "" : `\n        <p class="toc-note">* ${b.tocNote || "목차는 출간 전 최종 확정될 수 있습니다."}</p>`) : "<p>목차는 출간 준비 중 순차적으로 공개됩니다.</p>"}
       </section>
     </div>
 
