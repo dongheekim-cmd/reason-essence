@@ -156,7 +156,7 @@ function homeForthcoming() {
   const featured = featuredIds.map((id) => BOOKS.find((b) => b.id === id)).filter((b) => b && !isPub(b));
   const fill = BOOKS.filter((b) => !isPub(b) && !featured.includes(b));
   while (featured.length < 4 && fill.length) featured.push(fill.shift());
-  return featured;
+  return featured.slice(0, 4);
 }
 
 /* ---------- 캐시 버전 ---------- */

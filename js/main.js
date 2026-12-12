@@ -50,12 +50,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const featuredEl = document.getElementById("featured-books");
   const featuredSection = document.getElementById("forthcoming-section");
   if (featuredEl && typeof BOOKS !== "undefined") {
-    const featuredIds = ["platonist", "sad-philosophy", "top-quark-hunt", "philosopher-manual"]; // 홈 '출간 예정' 앞자리 순서. 나머지 칸은 도서 데이터 순서로 채움
+    const featuredIds = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "boundary-science", "void-weight", "essence-backroad"]; // 홈 '출간 예정' 순서(앞 4권이 보임). 도서목록 forthcomingPriority와 같게 유지
     const featured = featuredIds
       .map((id) => BOOKS.find((b) => b.id === id))
       .filter((b) => b && !isPublished(b));
     const fill = BOOKS.filter((b) => !isPublished(b) && !featured.includes(b));
     while (featured.length < 4 && fill.length) featured.push(fill.shift());
+    featured.length = Math.min(featured.length, 4);
     if (featured.length) {
       featuredEl.innerHTML = featured.map(bookCardHTML).join("");
     } else if (featuredSection) {
@@ -225,7 +226,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function sortPublishedFirst(list) {
     const pub = list.filter(isPublished).sort(byPubDateDesc);
-    const forthcomingPriority = ["why-east-no-science", "plato-nietzsche"];
+    // 도서목록 '출간 예정' 순서 (홈의 featuredIds와 같게 유지)
+    const forthcomingPriority = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "boundary-science", "void-weight", "essence-backroad"];
     const rest = list
       .filter((b) => !isPublished(b))
       .sort((a, b) => {
