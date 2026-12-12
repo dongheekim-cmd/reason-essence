@@ -357,6 +357,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return days >= 0 && days < NEWS_NEW_DAYS;
   }
 
+  /* 제목 끝 글자에 받침이 있으면 '이', 없으면 '가'. 한글이 아니면 '이(가)' */
+  function subjectParticle(word) {
+    const code = String(word || "").trim().slice(-1).charCodeAt(0) - 0xac00;
+    if (isNaN(code) || code < 0 || code > 11171) return "이(가)";
+    return code % 28 ? "이" : "가";
+  }
+
   function collectNewsItems() {
     const manual = typeof PRESS_ITEMS !== "undefined" ? PRESS_ITEMS.slice() : [];
     const covered = new Set(manual.map((item) => item.bookId).filter(Boolean));
@@ -365,16 +372,12 @@ document.addEventListener("DOMContentLoaded", () => {
         ? []
         : BOOKS.filter(isPublished)
             .filter((b) => !covered.has(b.id))
-            .map((b) => {
-              const stores = storeList(b);
-              return {
-                bookId: b.id,
-                date: b.pubDate || "",
-                title: `『${b.title}』 전자책 출간`,
-                body: `이성과 본질의 신간 『${b.title}』(부제: ${b.subtitle})이 전자책으로 출간되었습니다. ${b.desc}`,
-                stores: stores
-              };
-            });
+            .map((b) => ({
+              bookId: b.id,
+              date: b.pubDate || "",
+              title: `『${b.title}』 전자책 출간`,
+              body: `이성과 본질의 신간 『${b.title}』${b.subtitle ? `(부제: ${b.subtitle})` : ""}${subjectParticle(b.title)} 전자책으로 출간되었습니다.`
+            }));
 
     return manual
       .concat(auto)
@@ -393,23 +396,14 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    /* 소식은 글 중심으로 보여 줍니다. 표지와 서점 단추는 도서 상세 페이지에만 두고,
+       책과 관련된 소식에는 '도서 상세 보기' 링크 한 줄만 붙입니다. */
     container.innerHTML = items
       .map((item) => {
         const book = typeof BOOKS !== "undefined" ? BOOKS.find((b) => b.id === item.bookId) : null;
-        const stores = item.stores && item.stores.length ? item.stores : storeList(book);
-        const links = stores.length
-          ? `<div class="press-stores">${stores
-              .map(
-                (s) =>
-                  `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`
-              )
-              .join("")}</div>`
-          : "";
-        const cover = book && coverSrc(book) ? `<div class="press-cover"><img src="${coverSrc(book)}" alt="${book.title} 표지" loading="lazy"></div>` : "";
         const more = book ? `<a class="press-more" href="books/${book.id}.html">도서 상세 보기 →</a>` : "";
         return `
-          <div class="press-item${cover ? " has-cover" : ""}">
-            ${cover}
+          <div class="press-item">
             <div class="press-body">
               <div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}</div>
               <h3>${item.title}</h3>
@@ -422,7 +416,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     : `<p>${p}</p>`
                 )
                 .join("")}
-              ${links}
               ${more}
             </div>
           </div>`;
