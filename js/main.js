@@ -366,7 +366,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function collectNewsItems() {
     const manual = typeof PRESS_ITEMS !== "undefined" ? PRESS_ITEMS.slice() : [];
-    const covered = new Set(manual.map((item) => item.bookId).filter(Boolean));
+    /* 직접 쓴 '출간' 소식(type이 비었거나 "출간")만 그 책의 자동 출간 알림을 대신합니다.
+       집필 노트처럼 다른 분류의 소식은 bookId가 있어도 출간 알림을 가리지 않습니다. */
+    const covered = new Set(
+      manual.filter((item) => item.bookId && (!item.type || item.type === "출간")).map((item) => item.bookId)
+    );
     const auto =
       typeof BOOKS === "undefined"
         ? []
