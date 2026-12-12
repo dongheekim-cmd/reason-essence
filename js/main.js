@@ -376,7 +376,11 @@ document.addEventListener("DOMContentLoaded", () => {
               bookId: b.id,
               date: b.pubDate || "",
               title: `『${b.title}』 전자책 출간`,
-              body: `이성과 본질의 신간 『${b.title}』${b.subtitle ? `(부제: ${b.subtitle})` : ""}${subjectParticle(b.title)} 전자책으로 출간되었습니다.`
+              /* 첫 문단: 출간 알림 한 문장, 둘째 문단: 책 정보의 짧은 소개(desc) */
+              body: [
+                `신간 『${b.title}』${b.subtitle ? `(부제: ${b.subtitle})` : ""}${subjectParticle(b.title)} 전자책으로 출간되었습니다.`,
+                b.desc || ""
+              ].filter(Boolean)
             }));
 
     return manual
