@@ -373,6 +373,8 @@ document.addEventListener("DOMContentLoaded", () => {
         : BOOKS.filter(isPublished)
             .filter((b) => !covered.has(b.id))
             .map((b) => ({
+              auto: true,
+              type: "출간",
               bookId: b.id,
               date: b.pubDate || "",
               title: `『${b.title}』 전자책 출간`,
@@ -400,31 +402,93 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    /* 소식은 글 중심으로 보여 줍니다. 표지와 서점 단추는 도서 상세 페이지에만 두고,
-       책과 관련된 소식에는 '도서 상세 보기' 링크 한 줄만 붙입니다. */
-    container.innerHTML = items
-      .map((item) => {
-        const book = typeof BOOKS !== "undefined" ? BOOKS.find((b) => b.id === item.bookId) : null;
-        const more = book ? `<a class="press-more" href="books/${book.id}.html">도서 상세 보기 →</a>` : "";
-        return `
-          <div class="press-item">
+    /* 소식 페이지는 두 구역으로 나뉩니다.
+       · 위: 직접 쓴 소식(js/press-data.js) — 글 전체를 크게 보여 줍니다.
+       · 아래: 출간 기록 — 책 정보에서 자동으로 만든 출간 알림을 두 줄 카드로 모읍니다.
+       맨 위 분류 단추는 소식에 적힌 type(기획, 집필 노트, 강연·행사, 언론 …)에서 자동으로 만들어집니다.
+       표지와 서점 단추는 도서 상세 페이지에만 두고, 책 관련 소식에는 '도서 상세 보기' 링크만 붙입니다. */
+    const typeOf = (item) => item.type || (item.bookId ? "출간" : "소식");
+    const ORDER = ["기획", "집필 노트", "강연·행사", "언론", "소식", "출간"];
+    const types = Array.from(new Set(items.map(typeOf))).sort((a, b) => {
+      const ia = ORDER.indexOf(a), ib = ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+
+    const dateLine = (item) =>
+      `<div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}${
+        item.auto ? "" : `<span class="news-type">${typeOf(item)}</span>`
+      }</div>`;
+    const bodyHTML = (item) =>
+      (Array.isArray(item.body) ? item.body : [item.body])
+        .map((p) =>
+          p && typeof p === "object" && p.image
+            ? `<figure class="press-figure"><img src="${p.image}" alt="${p.alt || ""}" loading="lazy">${
+                p.caption ? `<figcaption>${p.caption}</figcaption>` : ""
+              }</figure>`
+            : `<p>${p}</p>`
+        )
+        .join("");
+    const moreLink = (item) => {
+      const book = typeof BOOKS !== "undefined" ? BOOKS.find((b) => b.id === item.bookId) : null;
+      return book ? `<a class="press-more" href="books/${book.id}.html">도서 상세 보기 →</a>` : "";
+    };
+
+    const featureHTML = (item) => `
+          <article class="press-item" data-type="${typeOf(item)}">
             <div class="press-body">
-              <div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}</div>
+              ${dateLine(item)}
               <h3>${item.title}</h3>
-              ${(Array.isArray(item.body) ? item.body : [item.body])
-                .map((p) =>
-                  p && typeof p === "object" && p.image
-                    ? `<figure class="press-figure"><img src="${p.image}" alt="${p.alt || ""}" loading="lazy">${
-                        p.caption ? `<figcaption>${p.caption}</figcaption>` : ""
-                      }</figure>`
-                    : `<p>${p}</p>`
-                )
-                .join("")}
-              ${more}
+              ${bodyHTML(item)}
+              ${moreLink(item)}
             </div>
-          </div>`;
-      })
-      .join("");
+          </article>`;
+    const recordHTML = (item) => `
+          <article class="release-item" data-type="${typeOf(item)}">
+            ${dateLine(item)}
+            <h3>${item.title}</h3>
+            ${bodyHTML(item)}
+            ${moreLink(item)}
+          </article>`;
+
+    const feed = items.filter((item) => !item.auto);
+    const records = items.filter((item) => item.auto);
+
+    container.innerHTML = `
+      ${
+        types.length > 1
+          ? `<div class="filter-bar press-filter">${["전체"]
+              .concat(types)
+              .map((t, i) => `<button type="button" data-filter="${i ? t : "all"}"${i ? "" : ' class="active"'}>${t}</button>`)
+              .join("")}</div>`
+          : ""
+      }
+      <div class="news-feed">${feed.map(featureHTML).join("")}</div>
+      ${
+        records.length
+          ? `<section class="release-log">
+              <h2 class="news-section-title">출간 기록</h2>
+              <div class="release-grid">${records.map(recordHTML).join("")}</div>
+            </section>`
+          : ""
+      }`;
+
+    /* 분류 단추: 고른 분류의 소식만 남기고, 비는 구역은 통째로 감춥니다. */
+    const feedEl = container.querySelector(".news-feed");
+    const logEl = container.querySelector(".release-log");
+    const apply = (filter) => {
+      container.querySelectorAll("[data-type]").forEach((el) => {
+        el.hidden = filter !== "all" && el.dataset.type !== filter;
+      });
+      feedEl.hidden = !feedEl.querySelector("[data-type]:not([hidden])");
+      if (logEl) logEl.hidden = !logEl.querySelector("[data-type]:not([hidden])");
+    };
+    container.querySelectorAll(".press-filter button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        container.querySelectorAll(".press-filter button").forEach((b) => b.classList.toggle("active", b === btn));
+        apply(btn.dataset.filter);
+      });
+    });
+    apply("all");
   }
 
   function renderBookDetail() {
