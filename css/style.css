@@ -1661,6 +1661,104 @@ body.preview-lock { overflow: hidden; }
   .contact-type { padding: 24px 22px 22px; }
 }
 
+/* ---------- 문의 페이지: 문의 양식 (Formspree, 2026-12) ---------- */
+.contact-form-card {
+  max-width: 820px;
+  margin: 56px auto 0;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  padding: 40px 44px 36px;
+  scroll-margin-top: 90px;
+}
+
+.contact-form-card h2 { font-size: 22px; margin-bottom: 6px; }
+.contact-form-card > .contact-note { margin-bottom: 28px; }
+
+.contact-form .req { color: var(--color-gold); }
+
+.contact-form .form-row.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 24px;
+}
+
+.contact-form .form-field { margin-bottom: 20px; }
+
+.contact-form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 7px;
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: 2px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.contact-form textarea { resize: vertical; min-height: 170px; line-height: 1.7; }
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  background: var(--color-white);
+}
+
+.contact-form .invalid { border-color: #b4483c !important; }
+
+.contact-form .consent .check {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.contact-form .consent input { margin-top: 5px; accent-color: var(--color-gold); }
+
+.contact-form .form-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.contact-form button.btn { cursor: pointer; font-family: inherit; }
+.contact-form button.btn:disabled { opacity: 0.6; cursor: wait; }
+
+.contact-form .form-status { margin: 0; font-size: 14.5px; color: var(--color-ink-soft); }
+.contact-form .form-status.ok { color: #2f6b45; }
+.contact-form .form-status.error { color: #b4483c; }
+
+.contact-form .hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+@media (max-width: 720px) {
+  .contact-form-card { padding: 28px 22px; margin-top: 40px; }
+  .contact-form .form-row.two { grid-template-columns: 1fr; }
+}
+
 /* ---------- 도서 상세: 핵심 요점 ---------- */
 
 .key-points {

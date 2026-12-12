@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
-<link rel="stylesheet" href="css/style.css?v=c70b4975">
+<link rel="stylesheet" href="css/style.css?v=a2772d80">
 <link rel="stylesheet" href="css/footer-fix.css?v=55e85081">
 </head>
 <script
@@ -66,7 +66,7 @@
   <div class="wrap">
     <div class="contact-intro">
       <div class="value"><a href="mailto:donghee35@gmail.com">donghee35@gmail.com</a></div>
-      <p class="contact-note">모든 문의는 위 메일 한 곳으로 받습니다. 아래에서 용건에 맞는 단추를 누르시면 제목과 기본 항목이 채워진 메일 창이 열립니다.</p>
+      <p class="contact-note">모든 문의는 위 메일 한 곳으로 받습니다. 아래에서 용건에 맞는 단추를 누르시면 제목과 기본 항목이 채워진 메일 창이 열립니다. 메일 창이 열리지 않으면 맨 아래 문의 양식으로 보내셔도 됩니다.</p>
     </div>
 
     <div class="contact-types">
@@ -112,6 +112,67 @@
       </div>
     </div>
 
+    <div class="contact-form-card" id="form">
+      <h2>문의 양식</h2>
+      <p class="contact-note">메일 대신 이 양식으로 보내셔도 같은 곳으로 전달됩니다. 답변은 적어 주신 이메일로 드립니다. <span class="req">*</span> 표시는 필수 항목입니다.</p>
+
+      <!-- Formspree 양식 주소 (formspree.io의 '홈페이지 문의' 양식) -->
+      <form id="contact-form" class="contact-form" action="https://formspree.io/f/xvkrapay" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="[이성과 본질] 홈페이지 문의">
+        <div class="hp-field" aria-hidden="true">
+          <label for="cf-gotcha">이 칸은 비워 두세요</label>
+          <input type="text" id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="cf-name">이름 <span class="req">*</span></label>
+            <input type="text" id="cf-name" name="name" required maxlength="60" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="cf-email">이메일 <span class="req">*</span></label>
+            <input type="email" id="cf-email" name="email" required maxlength="120" autocomplete="email" placeholder="답변 받으실 주소">
+          </div>
+        </div>
+
+        <div class="form-row two">
+          <div class="form-field">
+            <label for="cf-category">문의 유형 <span class="req">*</span></label>
+            <select id="cf-category" name="category" required>
+              <option value="">선택해 주세요</option>
+              <option>강연·북토크 섭외</option>
+              <option>도서관·기관·단체 구매</option>
+              <option>원고 투고·출간 제안</option>
+              <option>보도·서평·판권·협업</option>
+              <option>도서 문의</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cf-title">제목 <span class="req">*</span></label>
+            <input type="text" id="cf-title" name="title" required maxlength="120">
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="cf-message">내용 <span class="req">*</span></label>
+          <textarea id="cf-message" name="message" rows="8" required maxlength="5000"></textarea>
+        </div>
+
+        <div class="form-field consent">
+          <label class="check">
+            <input type="checkbox" id="cf-consent" name="consent" value="동의함" required>
+            <span>답변을 위해 이름과 이메일을 수집하는 데 동의합니다. 수집한 정보는 문의 답변 외의 목적으로 쓰지 않습니다. <span class="req">*</span></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn solid">문의 보내기</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+
     <p class="contact-note contact-foot">답변에 다소 시간이 걸릴 수 있습니다. 양해를 부탁드립니다.</p>
   </div>
 </section>
@@ -137,5 +198,6 @@
 <script src="js/aristotle-update.js?v=60adc8e2"></script>
 <script src="js/press-data.js?v=ec45a269"></script>
 <script src="js/main.js?v=28a34719"></script>
+<script src="js/contact.js?v=0e3d625c"></script>
 </body>
 </html>
