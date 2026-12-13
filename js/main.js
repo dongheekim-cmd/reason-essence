@@ -424,13 +424,18 @@ document.addEventListener("DOMContentLoaded", () => {
       `<div class="date">${formatDate(item.date)}${isNewItem(item.date) ? '<span class="news-new">NEW</span>' : ""}${
         item.auto ? "" : `<span class="news-type">${typeOf(item)}</span>`
       }</div>`;
+    const figureHTML = (p) =>
+      `<figure class="press-figure"><img src="${p.image}" alt="${p.alt || ""}" loading="lazy">${
+        p.caption ? `<figcaption>${p.caption}</figcaption>` : ""
+      }</figure>`;
+    /* { images: [그림, 그림] } 은 그림 여러 장을 한 줄에 나란히 놓습니다(표지 비교 등). */
     const bodyHTML = (item) =>
       (Array.isArray(item.body) ? item.body : [item.body])
         .map((p) =>
-          p && typeof p === "object" && p.image
-            ? `<figure class="press-figure"><img src="${p.image}" alt="${p.alt || ""}" loading="lazy">${
-                p.caption ? `<figcaption>${p.caption}</figcaption>` : ""
-              }</figure>`
+          p && typeof p === "object" && Array.isArray(p.images)
+            ? `<div class="press-figures">${p.images.map(figureHTML).join("")}</div>`
+            : p && typeof p === "object" && p.image
+            ? figureHTML(p)
             : `<p>${p}</p>`
         )
         .join("");

@@ -660,6 +660,14 @@ section { padding: 88px 0; }
 .press-figure { margin: 1.4em 0; }
 .press-figure img { display: block; width: auto; height: auto; max-width: 100%; max-height: 560px; margin: 0 auto; } /* 세로로 긴 표지는 높이를 줄여 가운데에 */
 .press-figure figcaption { margin-top: 8px; font-size: 13px; color: var(--color-ink-soft); text-align: center; }
+/* 그림 여러 장 나란히 (press-data.js 의 { images: [...] }) */
+.press-figures { display: flex; justify-content: center; align-items: flex-start; gap: 28px; margin: 1.4em 0; }
+.press-figures .press-figure { margin: 0; flex: 0 1 auto; min-width: 0; }
+.press-figures .press-figure img { max-height: 280px; }
+@media (max-width: 520px) {
+  .press-figures { gap: 14px; }
+  .press-figures .press-figure figcaption { font-size: 12px; }
+}
 
 /* 소식 페이지: 직접 쓴 소식(위) + 출간 기록(아래), 2026-12 */
 .press-list [hidden] { display: none !important; }
