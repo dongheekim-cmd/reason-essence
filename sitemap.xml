@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://reason-essence.com/</loc><lastmod>2026-12-10</lastmod><priority>1.0</priority></url>
-  <url><loc>https://reason-essence.com/books.html</loc><lastmod>2026-12-10</lastmod><priority>0.9</priority></url>
+  <url><loc>https://reason-essence.com/books.html</loc><lastmod>2026-12-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://reason-essence.com/author.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://reason-essence.com/press.html</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://reason-essence.com/contact.html</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
@@ -30,4 +30,5 @@
   <url><loc>https://reason-essence.com/books/top-quark-hunt.html</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://reason-essence.com/books/void-weight.html</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://reason-essence.com/books/essence-backroad.html</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://reason-essence.com/books/essence-trial.html</loc><lastmod>2026-12-14</lastmod><priority>0.6</priority></url>
 </urlset>
