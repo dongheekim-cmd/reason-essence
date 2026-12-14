@@ -769,7 +769,7 @@ const BOOKS = [
     published: false,
     pubDate: "",
     stores: { yes24: "", aladin: "", kyobo: "", ridi: "", millie: "" },
-    image: "images/books/essence-backroad-20261211.jpg?v=bea2eace",
+    image: "images/books/essence-backroad-20261215.jpg",
     noPreview: true,
     desc: "자연의 본질은 발견되지만, 인간의 본질은 누군가가 앉힌다. 이 책은 인간에 대한 사유가 제도가 되면서 사람을 묶고 배제하게 되는 과정을 따라간다.",
     intent: [
@@ -883,4 +883,5 @@ const BOOKS = [
      intent는 문단 배열, keyPoints(핵심 요점)·tocNote(목차 안내 문구)·noPreview(미리보기 버튼 숨김) 필드를 씀.
    ■ 2026-12-14 출간 예정작 「본질의 시험대」 추가(구성안 v7 기준, 표지 essence-trial-20261214.jpg — 표지 시안5, 전자책 표지와 같은 2:3 판형).
      출간 예정 순서: … 과학과 철학이 함께 만든 세계 → 본질의 뒤안길 → 비어 있음의 무게 → 보이는 세계, 보이지 않는 법칙 → 본질의 시험대(맨 뒤, js/main.js 두 배열).
+   ■ 2026-12-15 「본질의 뒤안길」 표지 교체(essence-backroad-20261215.jpg — 제목·부제를 본질의 자리 표지에 맞춰 다시 씀), 「본질의 시험대」 표지를 시안6으로 교체.
    ───────────────────────────────────────────────────────────── */
