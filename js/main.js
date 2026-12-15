@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const featuredEl = document.getElementById("featured-books");
   const featuredSection = document.getElementById("forthcoming-section");
   if (featuredEl && typeof BOOKS !== "undefined") {
-    const featuredIds = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "essence-backroad", "void-weight", "boundary-science", "essence-trial"]; // 홈 '출간 예정' 순서(앞 4권이 보임). 도서목록 forthcomingPriority와 같게 유지
+    const featuredIds = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "essence-backroad", "void-weight", "boundary-science", "essence-trial", "ai-thinking"]; // 홈 '출간 예정' 순서(앞 4권이 보임). 도서목록 forthcomingPriority와 같게 유지
     const featured = featuredIds
       .map((id) => BOOKS.find((b) => b.id === id))
       .filter((b) => b && !isPublished(b));
@@ -227,7 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function sortPublishedFirst(list) {
     const pub = list.filter(isPublished).sort(byPubDateDesc);
     // 도서목록 '출간 예정' 순서 (홈의 featuredIds와 같게 유지)
-    const forthcomingPriority = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "essence-backroad", "void-weight", "boundary-science", "essence-trial"];
+    const forthcomingPriority = ["platonist", "top-quark-hunt", "philosopher-manual", "scientist-aristotle", "physics-of-nonexistent-things", "essence-place", "sad-philosophy", "science-philosophy-world", "essence-backroad", "void-weight", "boundary-science", "essence-trial", "ai-thinking"];
     const rest = list
       .filter((b) => !isPublished(b))
       .sort((a, b) => {
