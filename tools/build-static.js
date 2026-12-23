@@ -335,8 +335,6 @@ function siteFooterHTML(prefix) {
   return `<footer class="site-footer">
   <div class="wrap foot-main">
     <div class="foot-about">
-      <img class="site-logo foot-logo" alt="이성과 본질 — Reason &amp; Essence">
-      <p class="foot-tagline">과학과 철학, 문학의 경계 위에서 책을 짓습니다.</p>
       <dl class="foot-info">${row("대표", PUBLISHER.ceo)}${row("출판등록", PUBLISHER.registration)}${row("사업자등록번호", PUBLISHER.bizNo)}${row("주소", PUBLISHER.address)}${row("전화", PUBLISHER.phone)}${row("이메일", mail)}
       </dl>
     </div>

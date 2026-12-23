@@ -842,25 +842,10 @@ section { padding: 88px 0; }
   gap: 40px 56px;
 }
 
-.site-footer .foot-logo { height: 40px; width: auto; }
+.site-footer .foot-info { margin: -4px 0 0; }
 
-.site-footer .foot-tagline {
-  margin: 14px 0 20px;
-  font-family: var(--font-serif);
-  font-size: 14.5px;
-  color: rgba(255,255,255,0.85);
-}
-
-.site-footer .foot-info {
-  margin: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 22px;
-  max-width: 600px;
-}
-
-.site-footer .foot-info > div { display: flex; gap: 8px; }
-.site-footer .foot-info dt { color: rgba(255,255,255,0.45); white-space: nowrap; }
+.site-footer .foot-info > div { display: flex; gap: 12px; padding: 3px 0; }
+.site-footer .foot-info dt { flex: 0 0 100px; color: rgba(255,255,255,0.45); white-space: nowrap; }
 .site-footer .foot-info dd { margin: 0; }
 
 .site-footer .foot-col h2 {
@@ -898,7 +883,6 @@ section { padding: 88px 0; }
 @media (max-width: 760px) {
   .site-footer .foot-main { grid-template-columns: 1fr 1fr; }
   .site-footer .foot-about { grid-column: 1 / -1; }
-  .site-footer .foot-info { flex-direction: column; }
 }
 
 /* ---------- Page banner (inner pages) ---------- */
