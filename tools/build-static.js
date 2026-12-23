@@ -329,14 +329,18 @@ const PUBLISHER = {
 };
 
 function siteFooterHTML(prefix) {
-  const row = (label, value) =>
-    value ? `\n        <div><dt>${label}</dt><dd>${value}</dd></div>` : "";
+  const item = (label, value) =>
+    value ? `<span>${label ? `<span class="foot-label">${label}</span> ` : ""}${value}</span>` : "";
+  const line = (...items) => {
+    const shown = items.filter(Boolean).join(" ");
+    return shown ? `\n        <p>${shown}</p>` : "";
+  };
   const mail = PUBLISHER.email ? `<a href="mailto:${PUBLISHER.email}">${PUBLISHER.email}</a>` : "";
   return `<footer class="site-footer">
   <div class="wrap foot-main">
     <div class="foot-about">
-      <dl class="foot-info">${row("대표", PUBLISHER.ceo)}${row("출판등록", PUBLISHER.registration)}${row("사업자등록번호", PUBLISHER.bizNo)}${row("주소", PUBLISHER.address)}${row("전화", PUBLISHER.phone)}${row("이메일", mail)}
-      </dl>
+      <div class="foot-info">${line(item("대표", PUBLISHER.ceo), item("출판등록", PUBLISHER.registration), item("사업자등록번호", PUBLISHER.bizNo))}${line(item("주소", PUBLISHER.address), item("전화", PUBLISHER.phone))}${line(item("", mail))}
+      </div>
     </div>
     <nav class="foot-col" aria-label="하단 메뉴">
       <h2>둘러보기</h2>

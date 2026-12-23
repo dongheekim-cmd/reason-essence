@@ -844,9 +844,8 @@ section { padding: 88px 0; }
 
 .site-footer .foot-info { margin: -4px 0 0; }
 
-.site-footer .foot-info > div { display: flex; gap: 12px; padding: 3px 0; }
-.site-footer .foot-info dt { flex: 0 0 100px; color: rgba(255,255,255,0.45); white-space: nowrap; }
-.site-footer .foot-info dd { margin: 0; }
+.site-footer .foot-info p { margin: 0; padding: 3px 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.site-footer .foot-label { margin-right: 4px; color: rgba(255,255,255,0.45); }
 
 .site-footer .foot-col h2 {
   margin: 0 0 12px;
