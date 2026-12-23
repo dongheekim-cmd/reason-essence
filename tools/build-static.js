@@ -316,6 +316,54 @@ function bookJsonLd(b) {
   return JSON.stringify(data, null, 1);
 }
 
+/* ---------- 사이트 하단 ----------
+   출판사 정보는 여기 한 곳만 고치고 스크립트를 다시 돌리면 모든 쪽에 반영됩니다.
+   빈칸("")으로 둔 항목은 화면에 나오지 않습니다. */
+const PUBLISHER = {
+  ceo: "김동희",
+  registration: "제2026-000040호", // 출판등록
+  bizNo: "405-93-17260", // 사업자등록번호
+  address: "서울시 서초구 사평대로 52길 6",
+  phone: "",
+  email: "donghee35@gmail.com"
+};
+
+function siteFooterHTML(prefix) {
+  const row = (label, value) =>
+    value ? `\n        <div><dt>${label}</dt><dd>${value}</dd></div>` : "";
+  const mail = PUBLISHER.email ? `<a href="mailto:${PUBLISHER.email}">${PUBLISHER.email}</a>` : "";
+  return `<footer class="site-footer">
+  <div class="wrap foot-main">
+    <div class="foot-about">
+      <img class="site-logo foot-logo" alt="이성과 본질 — Reason &amp; Essence">
+      <p class="foot-tagline">과학과 철학, 문학의 경계 위에서 책을 짓습니다.</p>
+      <dl class="foot-info">${row("대표", PUBLISHER.ceo)}${row("출판등록", PUBLISHER.registration)}${row("사업자등록번호", PUBLISHER.bizNo)}${row("주소", PUBLISHER.address)}${row("전화", PUBLISHER.phone)}${row("이메일", mail)}
+      </dl>
+    </div>
+    <nav class="foot-col" aria-label="하단 메뉴">
+      <h2>둘러보기</h2>
+      <a href="${prefix}books.html">도서목록</a>
+      <a href="${prefix}author.html">소개</a>
+      <a href="${prefix}press.html">소식</a>
+    </nav>
+    <div class="foot-col">
+      <h2>문의</h2>
+      <a href="${prefix}contact.html">강연 · 북토크</a>
+      <a href="${prefix}contact.html">도서관 · 단체 구매</a>
+      <a href="${prefix}contact.html">원고 투고</a>
+      <a href="${prefix}contact.html">보도 · 협업</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <div>&copy; 2026 이성과 본질. All rights reserved.</div>
+    <a href="${SITE}">reason-essence.com</a>
+  </div>
+</footer>`;
+}
+
+const replaceFooter = (html) =>
+  html.replace(/<footer class="site-footer">[\s\S]*?<\/footer>/, () => siteFooterHTML(""));
+
 function bookPage(b) {
   const title = `${plain(b.title)} | 이성과 본질`;
   const desc = esc(clip(b.desc, 155));
@@ -386,21 +434,7 @@ ${bookJsonLd(b)}
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-brand">이성과 본질</div>
-    <div class="foot-links">
-      <a href="../books.html">도서목록</a>
-      <a href="../author.html">소개</a>
-      <a href="../press.html">소식</a>
-      <a href="../contact.html">문의</a>
-    </div>
-    <div class="foot-copy">
-      <div>&copy; 2026 이성과 본질. All rights reserved.</div>
-      <a class="footer-domain" href="https://reason-essence.com">reason-essence.com</a>
-    </div>
-  </div>
-</footer>
+${siteFooterHTML("../")}
 
 ${scripts.map((s) => `<script src="../${s}"></script>`).join("\n")}
 </body>
@@ -435,7 +469,7 @@ BOOKS.forEach((b, i) => {
 let home = indexHtml;
 home = fillRegion(home, "published-books", homeNewReleases().map((b) => cardHTML(b, "")).join(""));
 home = fillRegion(home, "featured-books", homeForthcoming().map((b) => cardHTML(b, "")).join(""));
-writeIfChanged("index.html", bumpAssetVersions(home));
+writeIfChanged("index.html", bumpAssetVersions(replaceFooter(home)));
 
 // 3) 도서목록
 let list = rd("books.html");
@@ -471,11 +505,11 @@ list = list.replace(
   /<script type="application\/ld\+json">\s*\{[^<]*?"@type":\s*"ItemList"[\s\S]*?<\/script>/,
   `<script type="application/ld+json">\n${JSON.stringify(itemList, null, 1)}\n</script>`
 );
-writeIfChanged("books.html", bumpAssetVersions(list));
+writeIfChanged("books.html", bumpAssetVersions(replaceFooter(list)));
 
 // 4) 나머지 쪽은 캐시 버전만
 ["author.html", "press.html", "contact.html", "book.html"].forEach((rel) => {
-  if (exists(rel)) writeIfChanged(rel, bumpAssetVersions(rd(rel)));
+  if (exists(rel)) writeIfChanged(rel, bumpAssetVersions(replaceFooter(rd(rel))));
 });
 
 // 5) sitemap

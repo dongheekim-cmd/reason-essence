@@ -281,7 +281,7 @@ section { padding: 88px 0; }
   line-height: 1.75;
   color: var(--color-navy);
   margin: 0;
-  padding-left: 24px;
+  padding-left: 28px;
   border-left: 2px solid var(--color-gold);
 }
 
@@ -827,30 +827,78 @@ section { padding: 88px 0; }
 
 .site-footer {
   background: var(--color-navy);
-  color: rgba(255,255,255,0.55);
-  padding: 48px 0 36px;
+  color: rgba(255,255,255,0.62);
+  padding: 56px 0 28px;
   font-size: 13.5px;
+  line-height: 1.7;
 }
 
-.site-footer .wrap {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.site-footer .foot-brand {
-  color: rgba(255,255,255,0.85);
-  font-family: var(--font-serif);
-  font-size: 15px;
-}
-
+.site-footer a { color: inherit; text-decoration: none; }
 .site-footer a:hover { color: var(--color-gold-soft); }
 
-.site-footer .foot-links {
+.site-footer .foot-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 140px 160px;
+  gap: 40px 56px;
+}
+
+.site-footer .foot-logo { height: 40px; width: auto; }
+
+.site-footer .foot-tagline {
+  margin: 14px 0 20px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  color: rgba(255,255,255,0.85);
+}
+
+.site-footer .foot-info {
+  margin: 0;
   display: flex;
-  gap: 22px;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  max-width: 600px;
+}
+
+.site-footer .foot-info > div { display: flex; gap: 8px; }
+.site-footer .foot-info dt { color: rgba(255,255,255,0.45); white-space: nowrap; }
+.site-footer .foot-info dd { margin: 0; }
+
+.site-footer .foot-col h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-gold-soft);
+}
+
+.site-footer .foot-col a { display: block; padding: 3px 0; }
+
+.site-footer .foot-bottom {
+  margin-top: 40px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.45);
+  position: relative;
+}
+
+.site-footer .foot-bottom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+@media (max-width: 760px) {
+  .site-footer .foot-main { grid-template-columns: 1fr 1fr; }
+  .site-footer .foot-about { grid-column: 1 / -1; }
+  .site-footer .foot-info { flex-direction: column; }
 }
 
 /* ---------- Page banner (inner pages) ---------- */
