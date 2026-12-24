@@ -773,7 +773,7 @@ const BOOKS = [
     pubDate: "2026-12-21",
     stores: {
       yes24:  "https://www.yes24.com/product/goods/207035796",
-      aladin: "",
+      aladin: "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=410909743",
       kyobo:  "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013981117",
       ridi:   "",
       millie: ""
@@ -1032,4 +1032,5 @@ const BOOKS = [
    ■ 2026-12-23 출간 예정작 「본질의 눈금」 추가(목차는 원고 v11 기준, 표지 essence-scale-20261223.jpg).
    ■ 2026-12-23 출간 예정 순서를 새로 정함(js/main.js 두 배열).
    ■ 2026-12-23 「본질의 시험대」 부제를 새 표지대로 「AI 앞에서 다시 묻는 자연의 법칙과 인간의 의지」로 바꿈.
+   ■ 2026-12-24 「톱쿼크 사냥」 알라딘 링크 추가.
    ───────────────────────────────────────────────────────────── */
