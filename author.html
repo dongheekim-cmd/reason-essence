@@ -30,6 +30,14 @@
 <style>
   /* 저자 사진란 제거에 따른 레이아웃 조정 (1단 배치) */
   .author-hero { grid-template-columns: 1fr; gap: 0; }
+  /* 본질 시리즈 단락 */
+  .series { margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--color-line); }
+  .series h3 { font-family: var(--font-serif); font-size: 22px; color: var(--color-navy); margin: 0 0 16px; }
+  .series p { font-size: 15.5px; color: var(--color-ink-soft); }
+  .series img { display: block; width: 100%; height: auto; margin-top: 28px; }
+  /* 사유 / 글과 강연 두 칸 */
+  .pillars { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 720px) { .pillars { grid-template-columns: 1fr; } }
 </style>
 </head>
 <script
@@ -73,19 +81,16 @@
         <h2>김동희</h2>
         <div class="role">입자물리학자 · 이성과 본질 대표 &amp; 작가</div>
         <div class="bio">
-          <p>입자물리학을 전공하고 연구해 온 과학자로서, 오랫동안 유럽 철학을 독학하며 플라톤에서 니체에 이르는 사유의 흐름을 자신의 언어로 소화해 왔습니다. 계산으로 세계를 다루는 훈련과, 개념으로 세계를 다루는 훈련 — 이 두 가지가 근본적으로 다른 언어가 아니라는 확신이 이성과 본질을 시작하게 된 이유입니다.</p>
-          <p>쿤데라, 제발트, 조이스, 프루스트의 문장을 오래 읽어 온 독자이기도 합니다. 개인 블로그에서 과학과 철학, 문학을 넘나드는 서평을 써 왔고, 과학과 철학이 만나는 지점을 주제로 강의와 강연을 이어가고 있습니다. 이성과 본질은 그 독서와 강의에서 축적된 질문들을 책의 형태로 정리하는 자리입니다.</p>
-          <p>「주머니 속의 우주」, 「존재를 묻는 기계」, 「칸트는 왜 뉴턴을 필요로 했는가」, 「왜 동양은 과학을 낳지 못했는가」 등 과학과 철학을 함께 다루는 여러 책을 출간하고 있습니다.</p>
+          <p>김동희는 입자물리학자다. 과학이 세계를 어떻게 알아내는지 물어 온 끝에, 앎의 뿌리를 캐는 철학으로 들어섰다. 첫 책 『톱쿼크 사냥』(민음사, 1996)을 시작으로 『바벨탑의 힉스 사냥꾼』(사이언스북스, 2014), 『물리학의 인문학적 이해』(역락, 2019), 『세상이치』(빚은책들, 2022)를 펴냈다. 2026년 출판사 이성과 본질을 세운 뒤로는 『주머니 속의 우주』, 『존재를 묻는 기계』, 『칸트는 왜 뉴턴을 필요로 했는가』, 『왜 동양은 과학을 낳지 못했는가』 등을 냈고, 『톱쿼크 사냥』도 30년 뒤의 후기를 붙여 다시 펴냈다. 이성과 본질이라는 이름 그대로, 이성으로 따져 묻는 사유와 사물의 본질에 대한 사유를 글로 옮기는 데 힘을 쏟고 있다.</p>
         </div>
 
-        <div class="works">
-          <h3>지은 책</h3>
-          <ul class="works-list">
-            <li><span class="work-title">톱쿼크 사냥</span><span class="work-meta">민음사, 1996</span></li>
-            <li><span class="work-title">바벨탑의 힉스 사냥꾼</span><span class="work-meta">사이언스북스, 2014</span></li>
-            <li><span class="work-title">물리학의 인문학적 이해</span><span class="work-meta">도서출판 역락, 2019</span></li>
-            <li><span class="work-title">세상을 이해하려는 치열한 노력, 세상이치</span><span class="work-meta">빚은책들, 2022</span></li>
-          </ul>
+        <div class="series">
+          <h3>본질 시리즈</h3>
+          <p>이성과 본질은 본질 시리즈 여섯 권을 기획하고 있다. 첫 권 『세계는 본질이 있는가』는 이미 나왔다. 둘째 권 『플라톤주의자』부터 『본질의 자리』, 『본질의 눈금』까지는 자연의 본질과 그것을 탐구해 온 길을 따라간다. 다섯째 권 『본질의 뒤안길』은 본질이 자연에서 인간으로 옮겨 왔을 때 무슨 일이 벌어지는지를 묻고, 여섯째 권 『본질의 시험대』는 인공지능 시대에 본질이 어떤 의미를 갖는지를 다룬다.</p>
+          <picture>
+            <source media="(max-width: 720px)" srcset="images/books/essence-series-3x2-20261229.jpg" width="2176" height="1920">
+            <img src="images/books/essence-series-wide-20261229.jpg" width="4312" height="980" alt="본질 시리즈 여섯 권 표지">
+          </picture>
         </div>
       </div>
     </div>
@@ -93,18 +98,13 @@
     <div class="pillars">
       <div class="pillar">
         <div class="num">01</div>
-        <h4>연구</h4>
-        <p>입자물리학을 전공한 과학자로서, 정교한 계산과 검증의 언어로 세계를 다룹니다.</p>
+        <h4>사유</h4>
+        <p>과학과 철학의 경계에서 사유한다. 플라톤과 아리스토텔레스에서 칸트와 니체까지, 서양 철학의 큰 물음을 오늘의 물리학 앞에 다시 세운다. 보이지 않는 질서는 실재하는가, 측정은 무엇을 확인하는가, 이성은 어디까지 믿을 만한가를 묻는다.</p>
       </div>
       <div class="pillar">
         <div class="num">02</div>
-        <h4>사유</h4>
-        <p>플라톤에서 니체까지, 다년간의 독학으로 다져온 유럽 철학에 대한 이해를 바탕으로 씁니다.</p>
-      </div>
-      <div class="pillar">
-        <div class="num">03</div>
         <h4>글과 강연</h4>
-        <p>서평 블로그와 과학·철학 강의·강연을 통해 독자, 청중과 꾸준히 만나고 있습니다.</p>
+        <p>브런치와 조선일보 블로그에 쿤데라, 제발트, 프루스트 같은 작가의 책을 철학과 잇는 서평을 써 왔다. 대학에서 「자연과학의 이해」를 가르치고, 「주머니 속의 우주」, 「생각하는 인간 그리고 기계」 같은 과학·철학 강좌로 청중을 만난다.</p>
       </div>
     </div>
   </div>
@@ -140,9 +140,9 @@
 </footer>
 
 <script src="js/logo.js?v=4ce3002f"></script>
-<script src="js/books-data.js?v=2d2e34ed"></script>
+<script src="js/books-data.js?v=68cd9251"></script>
 <script src="js/aristotle-update.js?v=60adc8e2"></script>
-<script src="js/press-data.js?v=4ad62c2c"></script>
+<script src="js/press-data.js?v=1c1164f7"></script>
 <script src="js/main.js?v=ab82aec2"></script>
 </body>
 </html>
